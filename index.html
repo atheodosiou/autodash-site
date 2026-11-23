@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Garage: όλα για το όχημά σου, στο κινητό σου</title>
+    <meta
+      name="description"
+      content="Καύσιμα, service, ΚΤΕΟ, ασφάλεια και τέλη κυκλοφορίας σε μία εφαρμογή, με υπενθύμιση πριν λήξει το καθένα. Χωρίς λογαριασμό, με τα δεδομένα μόνο στο κινητό σου."
+    />
+    <meta name="theme-color" content="#C7CED5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Skip link and the one navigation. The brand name is a placeholder: change BRAND in app.js and the texts marked data-brand. -->
+    <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+    <nav class="nav" aria-label="Κύρια πλοήγηση">
+      <a href="#features">Λειτουργίες</a>
+      <a href="#how">Πώς δουλεύει</a>
+      <a href="#data">Δεδομένα</a>
+      <a href="#faq">Ερωτήσεις</a>
+      <a class="nav-action" href="#cta" data-notify>Ενημέρωσέ με</a>
+    </nav>
+
+    <main id="main">
+      <!-- 1. Hero: the phone stays, the sentence scrolls -->
+      <div class="split split-hero" data-brand="garage">
+        <div class="stage" aria-hidden="true">
+          <div class="phone" data-phone>
+            <div class="phone-inner" data-ui>
+              <div class="screen is-on" data-shot="home">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-hello">Δευτέρα 23 Νοεμβρίου</div>
+                  <div class="app-title">Καλησπέρα</div>
+                  <div class="cluster">
+                    <div class="cluster-title">Χρειάζονται προσοχή</div>
+                    <div class="srow">
+                      <i class="lamp red"></i>
+                      <div class="srow-t"><b>Ασφάλεια</b><span>Έληξε πριν 5 ημέρες</span></div>
+                      <em>−5<small>ημ.</small></em>
+                    </div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>ΚΤΕΟ</b><span>Λήγει 14 Δεκ</span></div>
+                      <em>21<small>ημ.</small></em>
+                    </div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>Αλλαγή λαδιών</b><span>Στα 175.000 km</span></div>
+                      <em>3.500<small>km</small></em>
+                    </div>
+                  </div>
+                  <div class="vcard">
+                    <div class="vcard-h">
+                      <b>Golf</b><span class="plate"><u>GR</u>ΙΚΥ 4821</span>
+                    </div>
+                    <span class="vcard-s">1.4 TSI, βενζίνη, 2017</span>
+                    <div class="vcard-km">84.250<small> km</small></div>
+                    <div class="vcard-lamps">
+                      <i class="lamp ok"></i><i class="lamp amber"></i><i class="lamp ok"></i
+                      ><i class="lamp ok"></i>
+                    </div>
+                  </div>
+                  <div class="vcard">
+                    <div class="vcard-h">
+                      <b>Voge DS900X</b><span class="plate"><u>GR</u>ΝΥΝ 635</span>
+                    </div>
+                    <span class="vcard-s">Μοτοσυκλέτα, 2025</span>
+                  </div>
+                </div>
+                <div class="app-tabs"><i></i><i></i><i class="plus">+</i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-hero">
+          <h1 class="reveal">Όλα για το όχημά σου, στο κινητό σου</h1>
+          <p class="lead reveal">
+            Καύσιμα, service, ΚΤΕΟ, ασφάλεια και τέλη σε ένα μέρος, με υπενθύμιση πριν λήξει το
+            καθένα. Χωρίς λογαριασμό.
+          </p>
+          <div class="actions reveal">
+            <a class="btn" href="#cta" data-notify>Ενημέρωσέ με όταν βγει</a>
+            <span class="note">Σε δοκιμή τώρα. Σύντομα για iPhone και Android.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. The live thing: the lamps of the dashboard, with the real reminder rules of the app -->
+      <section class="lamps" id="lamps" aria-labelledby="lamps-h">
+        <div class="lamps-in">
+          <div class="lamps-intro">
+            <h2 id="lamps-h" class="reveal">Τι λήγει και πότε;</h2>
+            <p class="reveal">
+              Γράψε πότε λήγει το καθένα. Η λυχνία ανάβει όπως στην εφαρμογή, και βλέπεις πότε θα σε
+              ειδοποιήσει.
+            </p>
+          </div>
+          <div class="lamps-panel reveal" data-ui>
+            <form class="lamp-rows" id="lamp-form" onsubmit="return false;">
+              <div class="lamp-row" data-kind="kteo" data-days="20">
+                <i class="lamp"></i>
+                <label for="d-kteo">ΚΤΕΟ</label>
+                <input id="d-kteo" type="date" aria-describedby="s-kteo" />
+                <div class="lamp-out"><b id="s-kteo"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="insurance" data-days="-5">
+                <i class="lamp"></i>
+                <label for="d-insurance">Ασφάλεια</label>
+                <input id="d-insurance" type="date" aria-describedby="s-insurance" />
+                <div class="lamp-out"><b id="s-insurance"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="tax" data-days="75">
+                <i class="lamp"></i>
+                <label for="d-tax">Τέλη κυκλοφορίας</label>
+                <input id="d-tax" type="date" aria-describedby="s-tax" />
+                <div class="lamp-out"><b id="s-tax"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="service" data-days="9">
+                <i class="lamp"></i>
+                <label for="d-service">Service</label>
+                <input id="d-service" type="date" aria-describedby="s-service" />
+                <div class="lamp-out"><b id="s-service"></b><span data-when></span></div>
+              </div>
+            </form>
+            <p class="lamps-foot">
+              Οι ειδοποιήσεις έρχονται 30 και 7 ημέρες πριν, στις 9:00. Στην εφαρμογή διαλέγεις εσύ
+              πόσο νωρίτερα και ποια ώρα.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Features and the three steps: the phone changes with the section -->
+      <div class="split split-feat">
+        <div class="stage" aria-hidden="true">
+          <div class="phone" data-phone data-switch>
+            <div class="phone-inner" data-ui>
+              <div class="screen is-on" data-shot="fuel" data-screen="fuel">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Νέο γέμισμα</div>
+                  <div class="calc">
+                    <small>Σύνολο</small>
+                    <b>25,30 €</b>
+                    <span>Κατανάλωση 6,8 l/100 km</span>
+                  </div>
+                  <div class="f-label">Τύπος καυσίμου</div>
+                  <div class="f-select">Αμόλυβδη 95</div>
+                  <div class="f-two">
+                    <div>
+                      <div class="f-label">Λίτρα</div>
+                      <div class="f-in">12,75 <small>l</small></div>
+                    </div>
+                    <div>
+                      <div class="f-label">Τιμή ανά λίτρο</div>
+                      <div class="f-in">1,985 <small>€</small></div>
+                    </div>
+                  </div>
+                  <div class="f-label">Σύνολο</div>
+                  <div class="f-in">25,30 <small>€</small></div>
+                  <p class="f-help">Γράψε όποια δύο ξέρεις: το τρίτο υπολογίζεται μόνο του.</p>
+                  <div class="f-btn">Αποθήκευση γεμίσματος</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="service" data-screen="service">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Service</div>
+                  <div class="seg">
+                    <i>Γενικά</i><i>Καύσιμα</i><i class="on">Service</i><i>Έγγραφα</i>
+                  </div>
+                  <div class="cluster">
+                    <div class="cluster-title">Επόμενα</div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>Λάδια και φίλτρο</b><span>Στα 175.000 km</span></div>
+                      <em>3.500<small>km</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 86%"></u></div>
+                    <div class="srow">
+                      <i class="lamp ok"></i>
+                      <div class="srow-t"><b>Φίλτρο αέρα</b><span>Στα 190.000 km</span></div>
+                      <em>18.500<small>km</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 22%"></u></div>
+                    <div class="srow">
+                      <i class="lamp ok"></i>
+                      <div class="srow-t"><b>Υγρά φρένων</b><span>Στις 2 Μαρ 2027</span></div>
+                      <em>99<small>ημ.</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 30%"></u></div>
+                  </div>
+                  <div class="listrow"><b>Λάδια και φίλτρο</b><span>12 Οκτ · 171.500 km</span></div>
+                  <div class="listrow"><b>Μπουζί</b><span>3 Ιουν · 160.100 km</span></div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="docs" data-screen="docs">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Έγγραφα</div>
+                  <div class="chips"><i>Όλα</i><i class="on">Golf</i><i>Voge</i><i>Οδηγοί</i></div>
+                  <div class="docgroup">Λήγουν σύντομα</div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>ΚΤΕΟ</b><span>Λήγει 14 Δεκ 2026</span></div>
+                    <i class="lamp amber"></i>
+                  </div>
+                  <div class="docgroup">Ισχύουν</div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Ασφάλεια</b><span>Μικτή · έως 2 Φεβ 2027</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Τέλη κυκλοφορίας</b><span>Έως 31 Δεκ 2026</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Άδεια κυκλοφορίας</b><span>3 σελίδες</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="f-btn ghost">Νέο έγγραφο</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="stats" data-screen="stats">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Έξοδα και στατιστικά</div>
+                  <div class="seg"><i>Μήνας</i><i class="on">Έτος</i><i>Από την αρχή</i></div>
+                  <div class="calc">
+                    <small>Σύνολο 2026</small>
+                    <b>2.184 €</b>
+                    <span>0,19 € ανά χιλιόμετρο</span>
+                  </div>
+                  <div class="stack">
+                    <u style="width: 46%" class="c1"></u><u style="width: 27%" class="c2"></u
+                    ><u style="width: 17%" class="c3"></u><u style="width: 10%" class="c4"></u>
+                  </div>
+                  <div class="leg">
+                    <span><i class="c1"></i>Καύσιμα 1.005 €</span
+                    ><span><i class="c2"></i>Service 590 €</span
+                    ><span><i class="c3"></i>Ασφάλεια και τέλη 371 €</span
+                    ><span><i class="c4"></i>Άλλα 218 €</span>
+                  </div>
+                  <div class="tiles">
+                    <div><b>6,8</b><span>l/100 km</span></div>
+                    <div><b>8,4/10</b><span>υγεία</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="vehicles" data-screen="vehicles">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Νέο όχημα</div>
+                  <div class="calc plates">
+                    <span class="plate big"><u>GR</u>ΙΚΥ 4821</span>
+                    <span class="plate big"><u>D</u>B AB 123</span>
+                    <span class="plate big"><u>CY</u>ABC 123</span>
+                  </div>
+                  <div class="f-label">Τύπος</div>
+                  <div class="f-select">Βαν / Ελαφρύ επαγγελματικό</div>
+                  <div class="f-label">Χώρα πινακίδας</div>
+                  <div class="f-select">D · Γερμανία</div>
+                  <div class="f-label">Καύσιμο</div>
+                  <div class="f-select">Diesel</div>
+                  <div class="f-btn">Επόμενο: ΚΤΕΟ και ασφάλεια</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="plus" data-screen="plus">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body dim">
+                  <div class="app-title">Οχήματα</div>
+                </div>
+                <div class="sheet">
+                  <b>Τι θέλεις να καταγράψεις;</b>
+                  <div class="f-select">Golf</div>
+                  <div class="tilegrid">
+                    <div class="t amberbg"><b>Γέμισμα</b><span>Λίτρα, τιμή, km</span></div>
+                    <div class="t"><b>Εργασία service</b><span>Λάδια, φρένα</span></div>
+                    <div class="t"><b>Έγγραφο</b><span>ΚΤΕΟ, ασφάλεια</span></div>
+                    <div class="t"><b>Χιλιόμετρα</b><span>Ενημέρωση</span></div>
+                    <div class="t"><b>Έξοδο</b><span>Διόδια, πάρκινγκ</span></div>
+                    <div class="t"><b>Υπενθύμιση</b><span>Ημερομηνία ή km</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="notif" data-screen="notif">
+                <div class="lock">
+                  <div class="lock-time">9:00</div>
+                  <div class="lock-date">Τρίτη 15 Δεκεμβρίου</div>
+                  <div class="notif">
+                    <div class="notif-h"><span>Garage</span><span>τώρα</span></div>
+                    <b>Το ΚΤΕΟ του Golf λήγει σε 7 ημέρες</b>
+                    <span>Έως 22 Δεκ. Μία ειδοποίηση την ημέρα, όχι περισσότερες.</span>
+                    <div class="notif-b"><i>Την ανανέωσα</i><i>Θύμισέ μου αύριο</i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-feat">
+          <section id="features" aria-labelledby="features-h">
+            <h2 id="features-h" class="reveal">Ό,τι χρειάζεται ένα όχημα</h2>
+
+            <article class="mod" data-screen-target="fuel">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-calc">
+                  <div><small>Λίτρα</small><b>12,75</b></div>
+                  <div><small>Τιμή</small><b>1,985</b></div>
+                  <div class="hot"><small>Σύνολο</small><b>25,30 €</b></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Γεμίσματα και κατανάλωση</h3>
+                <p>
+                  Γράφεις λίτρα, τιμή και χιλιόμετρα, και η εφαρμογή βγάζει την κατανάλωση από
+                  γεμάτο σε γεμάτο.
+                </p>
+                <p>
+                  Έχεις μόνο το σύνολο από την απόδειξη; Γράψε όποια δύο ξέρεις και το τρίτο βγαίνει
+                  μόνο του.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="service">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-int">
+                  <div><span>Λάδια και φίλτρο</span><em>3.500 km</em></div>
+                  <div class="bar"><u style="width: 86%"></u></div>
+                  <div><span>Φίλτρο αέρα</span><em>18.500 km</em></div>
+                  <div class="bar"><u style="width: 22%"></u></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Service που δεν ξεχνάς</h3>
+                <p>
+                  Διάλεξε έτοιμο πρόγραμμα για βενζίνη, diesel, υβριδικό ή μοτοσυκλέτα, ή βάλε δικά
+                  σου διαστήματα.
+                </p>
+                <p>
+                  Βλέπεις πότε έρχονται λάδια, φίλτρα, μπουζί και φρένα, με εκτίμηση πότε θα φτάσεις
+                  τα χιλιόμετρα.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="docs">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-docs">
+                  <div><i class="lamp amber"></i>ΚΤΕΟ <em>14 Δεκ</em></div>
+                  <div><i class="lamp ok"></i>Ασφάλεια <em>2 Φεβ</em></div>
+                  <div><i class="lamp ok"></i>Τέλη <em>31 Δεκ</em></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Έγγραφα και αποδείξεις</h3>
+                <p>
+                  ΚΤΕΟ, ασφάλεια, τέλη, άδεια και δίπλωμα, με φωτογραφίες ή PDF. Βλέπεις με μια
+                  ματιά τι ισχύει και τι λήγει.
+                </p>
+                <p>Όταν ανανεώσεις, πατάς «Την ανανέωσα». Το παλιό έγγραφο μένει στο ιστορικό.</p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="stats">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-stack">
+                  <div class="stack">
+                    <u style="width: 46%" class="c1"></u><u style="width: 27%" class="c2"></u
+                    ><u style="width: 17%" class="c3"></u><u style="width: 10%" class="c4"></u>
+                  </div>
+                  <b>2.184 €</b>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Πόσο σου κοστίζει</h3>
+                <p>
+                  Καύσιμα, service, ασφάλεια, τέλη και άλλα έξοδα σε μία εικόνα, ανά μήνα ή ανά
+                  έτος, με το κόστος ανά χιλιόμετρο.
+                </p>
+                <p>Ξένο νόμισμα στις διακοπές; Μπαίνει με την ισοτιμία της ημέρας από την ΕΚΤ.</p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="vehicles">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-plates">
+                  <span class="plate"><u>GR</u>ΙΚΥ 4821</span
+                  ><span class="plate"><u>D</u>B AB 123</span>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Για κάθε όχημα</h3>
+                <p>
+                  Αυτοκίνητο, μοτοσυκλέτα, βαν, φορτηγό, και ηλεκτρικό με φορτίσεις και κατανάλωση
+                  kWh.
+                </p>
+                <p>Η πινακίδα έχει τη χώρα της, και όσα οχήματα θες στην ίδια εφαρμογή.</p>
+              </div>
+            </article>
+          </section>
+
+          <section id="how" class="how" aria-labelledby="how-h">
+            <h2 id="how-h" class="reveal">Τρία βήματα</h2>
+            <div class="step" data-screen-target="vehicles">
+              <h3>Πρόσθεσε το όχημά σου.</h3>
+              <p>
+                Πινακίδα, μάρκα, μοντέλο και πότε λήγουν ΚΤΕΟ και ασφάλεια. Δύο οθόνες και
+                τελείωσες.
+              </p>
+            </div>
+            <div class="step" data-screen-target="plus">
+              <h3>Καταχώριζε ό,τι κάνεις.</h3>
+              <p>
+                Γέμισμα, service, έξοδο ή χιλιόμετρα από ένα κουμπί «+», χωρίς να ψάχνεις μενού.
+              </p>
+            </div>
+            <div class="step" data-screen-target="notif">
+              <h3>Άσε την εφαρμογή να σε θυμίζει.</h3>
+              <p>
+                Μία ειδοποίηση την ημέρα, στην ώρα που διαλέγεις, με κουμπιά για να απαντήσεις
+                αμέσως.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4. Data: the black band that leaves the split -->
+      <section class="band" id="data" aria-labelledby="data-h">
+        <div class="band-in">
+          <h2 id="data-h" class="reveal">Τα δεδομένα είναι δικά σου</h2>
+          <div class="band-list">
+            <p class="reveal">
+              <b>Χωρίς λογαριασμό.</b> Όλα μένουν στο κινητό σου και δουλεύουν χωρίς σύνδεση. Δεν
+              υπάρχει server να τα κρατά.
+            </p>
+            <p class="reveal">
+              <b>Αντίγραφο όπου θες.</b> Ένα αρχείο, με κωδικό αν θέλεις, στο iCloud Drive ή στο
+              Google Drive. Αλλάζεις κινητό και το επαναφέρεις.
+            </p>
+            <p class="reveal">
+              <b>Βγαίνουν όποτε θες.</b> Πίνακας για Excel ή Google Sheets, και ιστορικό οχήματος σε
+              PDF για την πώληση.
+            </p>
+            <p class="reveal">
+              <b>Έχεις Fuelio;</b> Φέρε τα γεμίσματά σου από το αρχείο του, και αναίρεσε την
+              εισαγωγή αν δεν σου κάνει.
+            </p>
+          </div>
+          <div class="file reveal" data-ui aria-hidden="true">
+            <div class="file-icon"></div>
+            <div>
+              <b>Garage-2026-11-23.garagebackup</b
+              ><span>3 οχήματα · 412 εγγραφές · 38 αρχεία · με κωδικό</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ as reading text -->
+      <section class="faq" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Ερωτήσεις</h2>
+        <div class="faq-text">
+          <p><b>Θέλει λογαριασμό;</b> Όχι. Ανοίγεις την εφαρμογή και ξεκινάς.</p>
+          <p><b>Πού μένουν τα δεδομένα μου;</b> Μόνο στο κινητό σου. Δεν υπάρχει server.</p>
+          <p>
+            <b>Τι γίνεται αν χάσω ή αλλάξω κινητό;</b> Φτιάχνεις αντίγραφο σε αρχείο και το
+            επαναφέρεις στο νέο. Η εφαρμογή σε θυμίζει όταν έχεις καιρό να κάνεις.
+          </p>
+          <p>
+            <b>Δουλεύει χωρίς ίντερνετ;</b> Ναι. Ίντερνετ χρειάζεται μόνο για την ισοτιμία ενός
+            ξένου νομίσματος.
+          </p>
+          <p>
+            <b>Τι ειδοποιήσεις στέλνει;</b> Μία την ημέρα, στην ώρα που διαλέγεις, για ΚΤΕΟ,
+            ασφάλεια, τέλη, δίπλωμα, service και δικές σου υπενθυμίσεις.
+          </p>
+          <p>
+            <b>Μπορώ να φέρω τα δεδομένα μου από το Fuelio;</b> Ναι, από το αρχείο CSV του Fuelio,
+            με δυνατότητα αναίρεσης.
+          </p>
+          <p>
+            <b>Για ποια οχήματα είναι;</b> Αυτοκίνητα, μοτοσυκλέτες και σκούτερ, βαν, φορτηγά και
+            ηλεκτρικά.
+          </p>
+          <p>
+            <b>Μπορώ να μοιραστώ τα δεδομένα με την οικογένεια;</b> Όχι ακόμα. Κάθε κινητό έχει τα
+            δικά του δεδομένα.
+          </p>
+          <p>
+            <b>Πότε βγαίνει και πόσο κοστίζει;</b> Δεν έχει ανακοινωθεί ακόμα. Άφησε το email σου
+            και θα το μάθεις πρώτος.
+          </p>
+          <p><b>Σε ποιες γλώσσες είναι;</b> Ελληνικά τώρα, αγγλικά αργότερα.</p>
+        </div>
+      </section>
+
+      <!-- 6. One sentence, one action -->
+      <section class="cta" id="cta" aria-labelledby="cta-h">
+        <p id="cta-h">
+          Θες να το δοκιμάσεις μόλις βγει; Άφησε το email σου και θα σε ειδοποιήσουμε.
+        </p>
+        <a class="btn" href="mailto:" data-notify>Ενημέρωσέ με</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Garage · εφαρμογή για οχήματα</span>
+      <nav aria-label="Σύνδεσμοι υποσέλιδου">
+        <a href="#features">Λειτουργίες</a><a href="#faq">Ερωτήσεις</a
+        ><a href="#cta" data-notify>Επικοινωνία</a>
+      </nav>
+      <span class="foot-r">© 2026 · <a href="#privacy">Απόρρητο</a></span>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
