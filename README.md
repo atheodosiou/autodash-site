@@ -28,3 +28,9 @@ npx serve landing
 
 Όσα γράφονται στη σελίδα ισχύουν σήμερα στην εφαρμογή (δες `docs/FEATURES.md`). Δεν γράφεται τίποτα για αυτόματο
 αντίγραφο στο cloud, widgets, συγχρονισμό ή για τα stores: δεν υπάρχουν ακόμα.
+
+## Δημοσίευση
+
+Το site φιλοξενείται στο GitHub Pages από το δημόσιο repo `atheodosiou/autodash-site`, που έχει
+μόνο αυτόν τον φάκελο: https://atheodosiou.github.io/autodash-site/ (απόρρητο: `privacy.html`).
+Μετά από αλλαγές εδώ, από τη ρίζα του monorepo: `pnpm deploy:landing` (μετά από commit).
