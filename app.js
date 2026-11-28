@@ -5,7 +5,7 @@
    --------------------------------------------------------------------------------------------- */
 
 /** The address that receives "Ενημέρωσέ με" messages. Leave empty until there is one. */
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'anastasios.theodosiou@gmail.com';
 
 /**
  * Real screenshots of the app: when a file is listed, it replaces the HTML mock-up of that screen.
