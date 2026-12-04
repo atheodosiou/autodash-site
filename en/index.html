@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autodash: everything for your vehicle, on your phone</title>
+    <meta
+      name="description"
+      content="Fuel, service, MOT-style inspections, insurance and road tax in one app, with a reminder before each one expires. No account, and your data stays on your phone."
+    />
+    <meta name="theme-color" content="#C7CED5" />
+    <link rel="alternate" hreflang="el" href="https://atheodosiou.github.io/autodash-site/" />
+    <link rel="alternate" hreflang="en" href="https://atheodosiou.github.io/autodash-site/en/" />
+    <link rel="icon" type="image/svg+xml" href="../img/mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#data">Your data</a>
+      <a href="#faq">FAQ</a>
+      <a href="../index.html" hreflang="el" lang="el">Ελληνικά</a>
+      <a class="nav-action" href="#cta" data-notify>Keep me posted</a>
+    </nav>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <div class="split split-hero" data-brand="autodash">
+        <div class="stage" aria-hidden="true">
+          <div class="phone" data-phone>
+            <div class="phone-inner" data-ui>
+              <div class="screen is-on" data-shot="home">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-hello">Monday 23 November</div>
+                  <div class="app-title">Good evening</div>
+                  <div class="cluster">
+                    <div class="cluster-title">Needs attention</div>
+                    <div class="srow">
+                      <i class="lamp red"></i>
+                      <div class="srow-t"><b>Insurance</b><span>Expired 5 days ago</span></div>
+                      <em>−5<small>d</small></em>
+                    </div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>KTEO</b><span>Expires 14 Dec</span></div>
+                      <em>21<small>d</small></em>
+                    </div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>Oil change</b><span>At 175,000 km</span></div>
+                      <em>3,500<small>km</small></em>
+                    </div>
+                  </div>
+                  <div class="vcard">
+                    <div class="vcard-h">
+                      <b>Golf</b><span class="plate"><u>GR</u>ΙΚΥ 4821</span>
+                    </div>
+                    <span class="vcard-s">1.4 TSI, petrol, 2017</span>
+                    <div class="vcard-km">84,250<small> km</small></div>
+                    <div class="vcard-lamps">
+                      <i class="lamp ok"></i><i class="lamp amber"></i><i class="lamp ok"></i
+                      ><i class="lamp ok"></i>
+                    </div>
+                  </div>
+                  <div class="vcard">
+                    <div class="vcard-h">
+                      <b>Voge DS900X</b><span class="plate"><u>GR</u>ΝΥΝ 635</span>
+                    </div>
+                    <span class="vcard-s">Motorcycle, 2025</span>
+                  </div>
+                </div>
+                <div class="app-tabs"><i></i><i></i><i class="plus">+</i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-hero">
+          <h1 class="reveal">Everything for your vehicle, on your phone</h1>
+          <p class="lead reveal">
+            Fuel, service, inspections, insurance and road tax in one place, with a reminder before
+            each one expires. No account needed.
+          </p>
+          <div class="actions reveal">
+            <a class="btn" href="#cta" data-notify>Tell me when it's out</a>
+            <span class="note">In testing now. Coming soon for Android and iPhone.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. The live thing -->
+      <section class="lamps" id="lamps" aria-labelledby="lamps-h">
+        <div class="lamps-in">
+          <div class="lamps-intro">
+            <h2 id="lamps-h" class="reveal">What expires, and when?</h2>
+            <p class="reveal">
+              Enter when each one expires. The light turns on just like in the app, and you see when
+              it will notify you.
+            </p>
+          </div>
+          <div class="lamps-panel reveal" data-ui>
+            <form class="lamp-rows" id="lamp-form" onsubmit="return false;">
+              <div class="lamp-row" data-kind="kteo" data-days="20">
+                <i class="lamp"></i>
+                <label for="d-kteo">KTEO inspection</label>
+                <input id="d-kteo" type="date" aria-describedby="s-kteo" />
+                <div class="lamp-out"><b id="s-kteo"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="insurance" data-days="-5">
+                <i class="lamp"></i>
+                <label for="d-insurance">Insurance</label>
+                <input id="d-insurance" type="date" aria-describedby="s-insurance" />
+                <div class="lamp-out"><b id="s-insurance"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="tax" data-days="75">
+                <i class="lamp"></i>
+                <label for="d-tax">Road tax</label>
+                <input id="d-tax" type="date" aria-describedby="s-tax" />
+                <div class="lamp-out"><b id="s-tax"></b><span data-when></span></div>
+              </div>
+              <div class="lamp-row" data-kind="service" data-days="9">
+                <i class="lamp"></i>
+                <label for="d-service">Service</label>
+                <input id="d-service" type="date" aria-describedby="s-service" />
+                <div class="lamp-out"><b id="s-service"></b><span data-when></span></div>
+              </div>
+            </form>
+            <p class="lamps-foot">
+              Notifications arrive 30 and 7 days before, at 9:00. In the app you choose how much
+              earlier and at what time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Features and the three steps -->
+      <div class="split split-feat">
+        <div class="stage" aria-hidden="true">
+          <div class="phone" data-phone data-switch>
+            <div class="phone-inner" data-ui>
+              <div class="screen is-on" data-shot="fuel" data-screen="fuel">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">New fill-up</div>
+                  <div class="calc">
+                    <small>Total</small>
+                    <b>€25.30</b>
+                    <span>Consumption 6.8 l/100 km</span>
+                  </div>
+                  <div class="f-label">Fuel type</div>
+                  <div class="f-select">Unleaded 95</div>
+                  <div class="f-two">
+                    <div>
+                      <div class="f-label">Litres</div>
+                      <div class="f-in">12.75 <small>l</small></div>
+                    </div>
+                    <div>
+                      <div class="f-label">Price per litre</div>
+                      <div class="f-in">1.985 <small>€</small></div>
+                    </div>
+                  </div>
+                  <div class="f-label">Total</div>
+                  <div class="f-in">25.30 <small>€</small></div>
+                  <p class="f-help">Enter any two you know: the third is worked out for you.</p>
+                  <div class="f-btn">Save fill-up</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="service" data-screen="service">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Service</div>
+                  <div class="seg">
+                    <i>General</i><i>Fuel</i><i class="on">Service</i><i>Documents</i>
+                  </div>
+                  <div class="cluster">
+                    <div class="cluster-title">Coming up</div>
+                    <div class="srow">
+                      <i class="lamp amber"></i>
+                      <div class="srow-t"><b>Oil and filter</b><span>At 175,000 km</span></div>
+                      <em>3,500<small>km</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 86%"></u></div>
+                    <div class="srow">
+                      <i class="lamp ok"></i>
+                      <div class="srow-t"><b>Air filter</b><span>At 190,000 km</span></div>
+                      <em>18,500<small>km</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 22%"></u></div>
+                    <div class="srow">
+                      <i class="lamp ok"></i>
+                      <div class="srow-t"><b>Brake fluid</b><span>On 2 Mar 2027</span></div>
+                      <em>99<small>d</small></em>
+                    </div>
+                    <div class="bar"><u style="width: 30%"></u></div>
+                  </div>
+                  <div class="listrow"><b>Oil and filter</b><span>12 Oct · 171,500 km</span></div>
+                  <div class="listrow"><b>Spark plugs</b><span>3 Jun · 160,100 km</span></div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="docs" data-screen="docs">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Documents</div>
+                  <div class="chips"><i>All</i><i class="on">Golf</i><i>Voge</i><i>Drivers</i></div>
+                  <div class="docgroup">Expiring soon</div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>KTEO</b><span>Expires 14 Dec 2026</span></div>
+                    <i class="lamp amber"></i>
+                  </div>
+                  <div class="docgroup">Valid</div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Insurance</b><span>Comprehensive · until 2 Feb 2027</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Road tax</b><span>Until 31 Dec 2026</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="doc">
+                    <div class="paper"></div>
+                    <div class="doc-t"><b>Registration</b><span>3 pages</span></div>
+                    <i class="lamp ok"></i>
+                  </div>
+                  <div class="f-btn ghost">New document</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="stats" data-screen="stats">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">Expenses and stats</div>
+                  <div class="seg"><i>Month</i><i class="on">Year</i><i>All time</i></div>
+                  <div class="calc">
+                    <small>Total 2026</small>
+                    <b>€2,184</b>
+                    <span>€0.19 per kilometre</span>
+                  </div>
+                  <div class="stack">
+                    <u style="width: 46%" class="c1"></u><u style="width: 27%" class="c2"></u
+                    ><u style="width: 17%" class="c3"></u><u style="width: 10%" class="c4"></u>
+                  </div>
+                  <div class="leg">
+                    <span><i class="c1"></i>Fuel €1,005</span
+                    ><span><i class="c2"></i>Service €590</span
+                    ><span><i class="c3"></i>Insurance and tax €371</span
+                    ><span><i class="c4"></i>Other €218</span>
+                  </div>
+                  <div class="tiles">
+                    <div><b>6.8</b><span>l/100 km</span></div>
+                    <div><b>8.4/10</b><span>health</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="vehicles" data-screen="vehicles">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body">
+                  <div class="app-top">New vehicle</div>
+                  <div class="calc plates">
+                    <span class="plate big"><u>GR</u>ΙΚΥ 4821</span>
+                    <span class="plate big"><u>D</u>B AB 123</span>
+                    <span class="plate big"><u>CY</u>ABC 123</span>
+                  </div>
+                  <div class="f-label">Type</div>
+                  <div class="f-select">Van / light commercial</div>
+                  <div class="f-label">Plate country</div>
+                  <div class="f-select">D · Germany</div>
+                  <div class="f-label">Fuel</div>
+                  <div class="f-select">Diesel</div>
+                  <div class="f-btn">Next: KTEO and insurance</div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="plus" data-screen="plus">
+                <div class="app-status"><span>9:41</span><span>5G</span></div>
+                <div class="app-body dim">
+                  <div class="app-title">Vehicles</div>
+                </div>
+                <div class="sheet">
+                  <b>What do you want to record?</b>
+                  <div class="f-select">Golf</div>
+                  <div class="tilegrid">
+                    <div class="t amberbg"><b>Fill-up</b><span>Litres, price, km</span></div>
+                    <div class="t"><b>Service job</b><span>Oil, brakes</span></div>
+                    <div class="t"><b>Document</b><span>KTEO, insurance</span></div>
+                    <div class="t"><b>Odometer</b><span>Update</span></div>
+                    <div class="t"><b>Expense</b><span>Tolls, parking</span></div>
+                    <div class="t"><b>Reminder</b><span>Date or km</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen" data-shot="notif" data-screen="notif">
+                <div class="lock">
+                  <div class="lock-time">9:00</div>
+                  <div class="lock-date">Tuesday 15 December</div>
+                  <div class="notif">
+                    <div class="notif-h"><span>Autodash</span><span>now</span></div>
+                    <b>The Golf's KTEO expires in 7 days</b>
+                    <span>Until 22 Dec. One notification a day, no more.</span>
+                    <div class="notif-b"><i>I renewed it</i><i>Remind me tomorrow</i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-feat">
+          <section id="features" aria-labelledby="features-h">
+            <h2 id="features-h" class="reveal">Everything a vehicle needs</h2>
+
+            <article class="mod" data-screen-target="fuel">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-calc">
+                  <div><small>Litres</small><b>12.75</b></div>
+                  <div><small>Price</small><b>1.985</b></div>
+                  <div class="hot"><small>Total</small><b>€25.30</b></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Fill-ups and consumption</h3>
+                <p>
+                  Enter litres, price and kilometres, and the app works out your consumption from
+                  one full tank to the next.
+                </p>
+                <p>
+                  Only have the total from the receipt? Enter any two you know and the third is
+                  worked out for you.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="service">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-int">
+                  <div><span>Oil and filter</span><em>3,500 km</em></div>
+                  <div class="bar"><u style="width: 86%"></u></div>
+                  <div><span>Air filter</span><em>18,500 km</em></div>
+                  <div class="bar"><u style="width: 22%"></u></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Service you won't forget</h3>
+                <p>
+                  Pick a ready-made schedule for petrol, diesel, hybrid or motorcycle, or set your
+                  own intervals.
+                </p>
+                <p>
+                  See when oil, filters, spark plugs and brakes are due, with an estimate of when
+                  you'll reach the mileage.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="docs">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-docs">
+                  <div><i class="lamp amber"></i>KTEO <em>14 Dec</em></div>
+                  <div><i class="lamp ok"></i>Insurance <em>2 Feb</em></div>
+                  <div><i class="lamp ok"></i>Road tax <em>31 Dec</em></div>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>Documents and receipts</h3>
+                <p>
+                  KTEO, insurance, road tax, registration and driving licence, as photos or PDFs.
+                  See at a glance what is valid and what is about to expire.
+                </p>
+                <p>
+                  When you renew, tap "I renewed it". The old document stays in the history.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="stats">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-stack">
+                  <div class="stack">
+                    <u style="width: 46%" class="c1"></u><u style="width: 27%" class="c2"></u
+                    ><u style="width: 17%" class="c3"></u><u style="width: 10%" class="c4"></u>
+                  </div>
+                  <b>€2,184</b>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>What it costs you</h3>
+                <p>
+                  Fuel, service, insurance, road tax and other expenses in one picture, by month or
+                  by year, with the cost per kilometre.
+                </p>
+                <p>
+                  Paid in another currency on holiday? It's entered at that day's rate from the
+                  European Central Bank.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod" data-screen-target="vehicles">
+              <div class="mod-fig reveal" data-ui>
+                <div class="mini-plates">
+                  <span class="plate"><u>GR</u>ΙΚΥ 4821</span
+                  ><span class="plate"><u>D</u>B AB 123</span>
+                </div>
+              </div>
+              <div class="mod-txt reveal">
+                <h3>For every vehicle</h3>
+                <p>
+                  Cars, motorcycles, vans, trucks, and electric vehicles with charging sessions and
+                  kWh consumption.
+                </p>
+                <p>Each plate has its country, and you can keep as many vehicles as you like in one app.</p>
+              </div>
+            </article>
+          </section>
+
+          <section id="how" class="how" aria-labelledby="how-h">
+            <h2 id="how-h" class="reveal">Three steps</h2>
+            <div class="step" data-screen-target="vehicles">
+              <h3>Add your vehicle.</h3>
+              <p>
+                Plate, make, model and when the KTEO and insurance expire. Two screens and you're
+                done.
+              </p>
+            </div>
+            <div class="step" data-screen-target="plus">
+              <h3>Record what you do.</h3>
+              <p>
+                A fill-up, a service, an expense or the odometer, from one "+" button, with no
+                menus to hunt through.
+              </p>
+            </div>
+            <div class="step" data-screen-target="notif">
+              <h3>Let the app remind you.</h3>
+              <p>
+                One notification a day, at the time you choose, with buttons to answer right away.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4. Data -->
+      <section class="band" id="data" aria-labelledby="data-h">
+        <div class="band-in">
+          <h2 id="data-h" class="reveal">Your data is yours</h2>
+          <div class="band-list">
+            <p class="reveal">
+              <b>No account.</b> Everything stays on your phone and works offline. There is no
+              server holding it.
+            </p>
+            <p class="reveal">
+              <b>A backup wherever you like.</b> One file, with a password if you want, in iCloud
+              Drive or Google Drive. Switch phones and restore it.
+            </p>
+            <p class="reveal">
+              <b>Take it out any time.</b> A spreadsheet for Excel or Google Sheets, and a vehicle
+              history PDF for when you sell.
+            </p>
+            <p class="reveal">
+              <b>Coming from Fuelio?</b> Bring in your fill-ups from its file, and undo the import
+              if it isn't what you wanted.
+            </p>
+          </div>
+          <div class="file reveal" data-ui aria-hidden="true">
+            <div class="file-icon"></div>
+            <div>
+              <b>Autodash-2026-11-23.autodash</b
+              ><span>3 vehicles · 412 records · 38 files · password protected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ -->
+      <section class="faq" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">FAQ</h2>
+        <div class="faq-text">
+          <p><b>Do I need an account?</b> No. Open the app and start.</p>
+          <p><b>Where is my data kept?</b> Only on your phone. There is no server.</p>
+          <p>
+            <b>What if I lose or change my phone?</b> You save a backup to a file and restore it
+            on the new one. The app reminds you when it's been a while.
+          </p>
+          <p>
+            <b>Does it work without internet?</b> Yes. You only need a connection for the exchange
+            rate of a foreign currency.
+          </p>
+          <p>
+            <b>What notifications does it send?</b> One a day, at the time you choose, for KTEO,
+            insurance, road tax, driving licence, service and your own reminders.
+          </p>
+          <p>
+            <b>Can I bring my data from Fuelio?</b> Yes, from Fuelio's CSV file, and you can undo
+            the import.
+          </p>
+          <p>
+            <b>Which vehicles is it for?</b> Cars, motorcycles and scooters, vans, trucks and
+            electric vehicles.
+          </p>
+          <p>
+            <b>Can I share my data with my family?</b> Not yet. Each phone keeps its own data.
+          </p>
+          <p>
+            <b>When is it out, and what does it cost?</b> Not announced yet. Leave your email and
+            you'll hear first.
+          </p>
+          <p><b>Which languages?</b> English and Greek. The app follows your phone's language, and you can change it in the settings.</p>
+        </div>
+      </section>
+
+      <!-- 6. One sentence, one action -->
+      <section class="cta" id="cta" aria-labelledby="cta-h">
+        <p id="cta-h">
+          Want to try it as soon as it's out? Leave your email and we'll let you know.
+        </p>
+        <a class="btn" href="mailto:" data-notify>Keep me posted</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span
+        >Autodash · by
+        <a href="https://anastasios.theodosiou.me" rel="author">Anastasios Theodosiou</a></span
+      >
+      <nav aria-label="Footer links">
+        <a href="#features">Features</a><a href="#faq">FAQ</a
+        ><a href="#cta" data-notify>Contact</a>
+      </nav>
+      <span class="foot-r"
+        >© 2026 · <a href="privacy.html">Privacy</a> · <a href="../index.html" hreflang="el" lang="el">Ελληνικά</a></span
+      >
+    </footer>
+
+    <script src="../app.js" defer></script>
+  </body>
+</html>

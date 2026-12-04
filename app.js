@@ -28,6 +28,9 @@ const SHOTS = {
    Helpers
    --------------------------------------------------------------------------------------------- */
 
+/** The page language: the English copy lives in en/, with the same script. */
+const EN = document.documentElement.lang === 'en';
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +38,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 /* ---- Contact: the action buttons open an email until there is a form ---- */
 $$('[data-notify]').forEach((a) => {
   if (!CONTACT_EMAIL) return;
-  const subject = encodeURIComponent('Θέλω να ενημερωθώ για την εφαρμογή');
+  const subject = encodeURIComponent(
+    EN ? 'Keep me posted about the app' : 'Θέλω να ενημερωθώ για την εφαρμογή',
+  );
   a.setAttribute('href', `mailto:${CONTACT_EMAIL}?subject=${subject}`);
 });
 
@@ -104,7 +109,8 @@ if (targets.length && 'IntersectionObserver' in window) {
    --------------------------------------------------------------------------------------------- */
 
 const DAY = 86400000;
-const MONTHS = [
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_EL = [
   'Ιαν',
   'Φεβ',
   'Μαρ',
@@ -127,10 +133,10 @@ const fromIso = (s) => {
   return new Date(y, m - 1, d);
 };
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-const short = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
-const plural = (n, one, many) => (n === 1 ? one : many);
+const short = (d) =>
+  EN ? `${d.getDate()} ${MONTHS_EN[d.getMonth()]}` : `${d.getDate()} ${MONTHS_EL[d.getMonth()]}`;
 
-function describe(daysLeft, expiry) {
+function describeEl(daysLeft, expiry) {
   if (daysLeft < 0) {
     const n = -daysLeft;
     return {
@@ -162,6 +168,40 @@ function describe(daysLeft, expiry) {
   };
 }
 
+function describeEn(daysLeft, expiry) {
+  if (daysLeft < 0) {
+    const n = -daysLeft;
+    return {
+      state: 'red',
+      title: n === 1 ? 'Expired yesterday' : `Expired ${n} days ago`,
+      when: 'A notification every day until you enter a new one.',
+    };
+  }
+  const title =
+    daysLeft === 0
+      ? 'Expires today'
+      : daysLeft === 1
+        ? 'Expires tomorrow'
+        : `Expires in ${daysLeft} days`;
+  if (daysLeft <= 7) {
+    return { state: 'amber', title, when: 'Notification: today at 9:00.' };
+  }
+  if (daysLeft <= 30) {
+    return {
+      state: 'amber',
+      title,
+      when: `Notification: today at 9:00 and on ${short(addDays(expiry, -7))} at 9:00.`,
+    };
+  }
+  return {
+    state: 'ok',
+    title: `All good, ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
+    when: `Notifications: ${short(addDays(expiry, -30))} and ${short(addDays(expiry, -7))}, at 9:00.`,
+  };
+}
+
+const describe = EN ? describeEn : describeEl;
+
 function updateRow(row) {
   const input = $('input', row);
   const lamp = $('.lamp', row);
@@ -170,8 +210,8 @@ function updateRow(row) {
   if (!input.value) {
     lamp.className = 'lamp';
     lamp.style.background = '#5e6c7c';
-    out.textContent = 'Δεν έχει καταχωριστεί';
-    when.textContent = 'Γράψε την ημερομηνία λήξης.';
+    out.textContent = EN ? 'Not entered' : 'Δεν έχει καταχωριστεί';
+    when.textContent = EN ? 'Enter the expiry date.' : 'Γράψε την ημερομηνία λήξης.';
     return;
   }
   lamp.style.background = '';
